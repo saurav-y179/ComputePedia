@@ -9,7 +9,7 @@ const stamp = (ms, options = {day:'numeric', month:'short'}) => new Intl.DateTim
 const duration = ms => { const n = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(n / 60)) + ':' + pad(n % 60); };
 const read = () => {const raw = localStorage.getItem(STATE); return raw ? validate(JSON.parse(raw)) : fresh();};
 let state, remote = null, busy = false, selected = null, lastSignature = '', lastPoll = 0, pollError = '', milestoneError = '';
-let queue = Promise.resolve(), messageTimer;
+let queue = Promise.resolve(), messageTimer, discardTarget = null;
 const pref = () => localStorage.getItem(REPO) || '';
 function notify(text) { $('notice').textContent = text; $('notice').hidden = false; clearTimeout(messageTimer); messageTimer = setTimeout(() => $('notice').hidden = true, 6500); }
 function persist(s) { localStorage.setItem(STATE, JSON.stringify(s)); state = s; }
@@ -67,7 +67,7 @@ function paint(now = Date.now(), force = false) {
       if(Date.parse(k) > now){const btn=document.createElement('button');btn.className='thin';btn.textContent='Release';btn.dataset.key=k;li.append(btn);}return li;
     }));
     const earliest = Math.max(START, Date.parse(dateKey(now)) + DAY);
-    const latest = s.rows.at(-1).t;
+    const latest = END - DAY;
     $('off-date').min = dateKey(earliest); $('off-date').max = dateKey(latest);
     if (!$('off-date').value || $('off-date').value < $('off-date').min) $('off-date').value = $('off-date').min;
     $('off-form').querySelector('button').disabled = state.off.length >= 5 || earliest > latest;
@@ -149,8 +149,8 @@ function openSync(){
 function onError(e){notify(e.message || 'Could not save that change.');}
 $('grid').onclick=e=>{const cell=e.target.closest('[data-day]');if(!cell)return; selected=Number(cell.dataset.day);paint(Date.now(),true);$('grid').querySelector('[data-day="'+selected+'"]').focus({preventScroll:true});};
 $('start').onclick=()=>{if(pref()&&!remote){openSync();return;}const captured=Date.now();void mutate(s=>startBlock(s,captured)).catch(onError);};
-$('cancel').onclick=()=>openDialog('discard-dialog');
-$('discard-yes').onclick=()=>{const original=state.active;$('discard-dialog').close();void mutate(s=>{if(s.active===original)s.active=null;}).catch(onError);};
+$('cancel').onclick=()=>{discardTarget=state.active;openDialog('discard-dialog');};
+$('discard-yes').onclick=()=>{const original=discardTarget;$('discard-dialog').close();void mutate(s=>{if(s.active===original)s.active=null;}).catch(onError);};
 $('open-levels').onclick=()=>openDialog('levels-dialog');
 $('open-off').onclick=()=>{ $('off-help').textContent=''; openDialog('off-dialog');};
 $('off-form').onsubmit=async e=>{e.preventDefault();const key=$('off-date').value;try{await mutate(s=>toggleOff(s,key,Date.now(),true));$('off-help').textContent='Reserved '+key+'.';}catch(err){$('off-help').textContent=err.message;}};

@@ -79,7 +79,6 @@ export function toggleOff(s, key, now, book) {
   if (s.off.includes(key)) return;
   if (s.active !== null && dateKey(s.active + BLOCK) === key) throw new Error('A running block already finishes on that date.');
   if (s.off.length >= 5) throw new Error('All five off-days are reserved.');
-  if (!calendar(s).some(r => r.key === key)) throw new Error('That date is outside the remaining scored days.');
   s.off.push(key);
   s.off.sort();
 }
