@@ -1,54 +1,16 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <title>RISC-V - ComputePedia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RISC-V | ComputePedia</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="main">
-
-        <div class="navbar">
-
-            <div class="logo">
-                ComputePedia
-            </div>
-
-            <div class="menu">
-                <a href="index.html">HOME</a>
-                <a href="architecture.html">ARCHITECTURES</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-
-        </div>
-
-        <div class="architecture-page">
-
-            <h1>RISC-V</h1>
-
-            <p>
-                RISC-V is an open instruction set architecture that can
-                be freely implemented and customized. It is used in
-                embedded systems, research, education, and increasingly
-                in commercial processors. Its modular design lets chip
-                makers choose the features they need, making it useful for
-                everything from small controllers to experimental laptops
-                and high-performance computing projects.
-            </p>
-
-            <h2>Processors</h2>
-
-            <input class="company-filter-input" type="radio" name="riscv-company" id="riscv-all" checked>
+  <header><div class="bar"><a class="brand" href="index.html"><i aria-hidden="true">▦</i>ComputePedia</a><nav aria-label="Main menu"><a href="index.html">Overview</a><a href="architecture.html">Architectures</a><a href="about.html">About</a></nav></div></header>
+  <main><section class="intro"><a class="back" href="architecture.html">← Architecture library</a><h1>RISC-V</h1><p>An open, modular instruction set for embedded devices and general-purpose computing.</p></section>
+      <div class="facts"><section><small>INSTRUCTION SET</small><p>RV32I and RV64I define base integer instruction sets. Extensions add capabilities such as multiplication, floating point and vector operations.</p></section><section><small>DESIGN DETAIL</small><p>The optional compressed extension adds 16-bit encodings for common operations, reducing the space programs occupy.</p></section></div>
+      <section class="processors"><h2>Processors</h2><input class="company-filter-input" type="radio" name="riscv-company" id="riscv-all" checked>
             <input class="company-filter-input" type="radio" name="riscv-company" id="riscv-spacemit">
             <div class="company-filters" aria-label="Filter RISC-V processors by company">
                 <label for="riscv-all">All</label>
@@ -67,11 +29,7 @@
                     <p>8 Cores / 8 Threads</p>
                 </div>
 
-            </div>
-
-        </div>
-
-    </div>
-
+            </div></section></main>
+  <footer><strong>ComputePedia</strong><a href="about.html">About the collection ↗</a></footer>
 </body>
 </html>

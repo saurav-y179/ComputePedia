@@ -1,54 +1,16 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <title>x86 - ComputePedia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>x86 / x86-64 | ComputePedia</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="main">
-
-        <div class="navbar">
-
-            <div class="logo">
-                ComputePedia
-            </div>
-
-            <div class="menu">
-                <a href="index.html">HOME</a>
-                <a href="architecture.html">ARCHITECTURES</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-
-        </div>
-
-        <div class="architecture-page">
-
-            <h1>x86 / x86-64</h1>
-
-            <p>
-                x86 is a processor architecture widely used in personal
-                computers, laptops, workstations, and servers. x86-64 is
-                the 64-bit extension used by modern processors from Intel
-                and AMD. Its long history gives it broad software
-                compatibility, while current chips combine high clock
-                speeds, multiple cores, and specialized features for
-                gaming, creative work, and data centers.
-            </p>
-
-            <h2>Processors</h2>
-
-            <input class="company-filter-input" type="radio" name="x86-company" id="x86-all" checked>
+  <header><div class="bar"><a class="brand" href="index.html"><i aria-hidden="true">▦</i>ComputePedia</a><nav aria-label="Main menu"><a href="index.html">Overview</a><a href="architecture.html">Architectures</a><a href="about.html">About</a></nav></div></header>
+  <main><section class="intro"><a class="back" href="architecture.html">← Architecture library</a><h1>x86 / x86-64</h1><p>Variable-length instructions and decades of compatibility across desktops and servers.</p></section>
+      <div class="facts"><section><small>INSTRUCTION SET</small><p>Instructions range from 1 to 15 bytes. Modern Intel and AMD cores decode them into internal micro-operations.</p></section><section><small>DESIGN DETAIL</small><p>The 64-bit extension adds registers and a larger address space while retaining support for older software.</p></section></div>
+      <section class="processors"><h2>Processors</h2><input class="company-filter-input" type="radio" name="x86-company" id="x86-all" checked>
             <input class="company-filter-input" type="radio" name="x86-company" id="x86-intel">
             <input class="company-filter-input" type="radio" name="x86-company" id="x86-amd">
             <div class="company-filters" aria-label="Filter x86 processors by company">
@@ -239,11 +201,7 @@
                     <p>192 Cores / 384 Threads</p>
                 </div>
 
-            </div>
-
-        </div>
-
-    </div>
-
+            </div></section></main>
+  <footer><strong>ComputePedia</strong><a href="about.html">About the collection ↗</a></footer>
 </body>
 </html>

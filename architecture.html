@@ -1,53 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>Architectures | ComputePedia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Architecture library | ComputePedia</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="main">
-        <div class="navbar">
-            <div class="logo">
-                ComputePedia
-            </div>
-
-            <div class="menu">
-                <a href="index.html">HOME</a>
-                <a href="architecture.html">ARCHITECTURES</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-        </div>
-
-        <div class="architectures">
-            <h2>Explore by Architecture</h2>
-
-            <div class="architecture-boxes">
-                <div class="architecture-box">
-                    <h3>x86 / x86-64</h3>
-                    <p>Widely used in desktops, laptops, and servers. x86 processors are known for broad software compatibility and high-performance computing.</p>
-                    <a href="x86.html">Explore</a>
-                </div>
-
-                <div class="architecture-box">
-                    <h3>ARM</h3>
-                    <p>An efficient architecture powering phones, tablets, laptops, and embedded devices. ARM is designed to deliver strong performance with low power use.</p>
-                    <a href="arm.html">Explore</a>
-                </div>
-
-                <div class="architecture-box">
-                    <h3>RISC-V</h3>
-                    <p>An open instruction set architecture used in new chips, research, and embedded designs. RISC-V allows companies and developers to build custom processors without proprietary licensing.</p>
-                    <a href="riscv.html">Explore</a>
-                </div>
-            </div>
-        </div>
-    </div>
+  <header><div class="bar"><a class="brand" href="index.html"><i aria-hidden="true">▦</i>ComputePedia</a><nav aria-label="Main menu"><a href="index.html">Overview</a><a href="architecture.html" aria-current="page">Architectures</a><a href="about.html">About</a></nav></div></header>
+  <main><section class="intro"><small>ARCHITECTURE LIBRARY</small><h1>CPU architectures</h1><p>An instruction set defines the operations software can ask a CPU to perform. Select a family to see how chip designers implement it in silicon.</p></section><div class="families"><a class="family x86" href="x86.html">
+          <div class="family-art"><img src="assets/thumbs/intel-lunar-lake.thumb.jpg" alt=""><span>18 processors</span></div>
+          <div class="family-body"><small>Intel · AMD</small><h3>x86 / x86-64 <b aria-hidden="true">↗</b></h3><p>Variable-length instructions and decades of compatibility across desktops and servers.</p></div>
+        </a><a class="family arm" href="arm.html">
+          <div class="family-art"><img src="assets/thumbs/apple-m4.thumb.jpg" alt=""><span>18 processors</span></div>
+          <div class="family-body"><small>Apple · Qualcomm · MediaTek</small><h3>ARM <b aria-hidden="true">↗</b></h3><p>From mobile systems to desktop silicon, explore implementations of the Arm instruction sets.</p></div>
+        </a><a class="family riscv" href="riscv.html">
+          <div class="family-art"><img src="assets/thumbs/riscv-spacemit-k1.thumb.jpg" alt=""><span>1 processor</span></div>
+          <div class="family-body"><small>SpacemiT</small><h3>RISC-V <b aria-hidden="true">↗</b></h3><p>An open, modular instruction set for embedded devices and general-purpose computing.</p></div>
+        </a></div></main>
+  <footer><strong>ComputePedia</strong><a href="about.html">About the collection ↗</a></footer>
 </body>
 </html>

@@ -1,54 +1,16 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <title>ARM - ComputePedia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ARM | ComputePedia</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="main">
-
-        <div class="navbar">
-
-            <div class="logo">
-                ComputePedia
-            </div>
-
-            <div class="menu">
-                <a href="index.html">HOME</a>
-                <a href="architecture.html">ARCHITECTURES</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-
-        </div>
-
-        <div class="architecture-page">
-
-            <h1>ARM</h1>
-
-            <p>
-                ARM is a processor architecture known for high energy
-                efficiency and low power consumption. It is widely used
-                in smartphones, tablets, embedded devices, and modern
-                laptops and computers. ARM designs are licensed to many
-                companies, so Apple, Qualcomm, MediaTek, Samsung, and
-                NVIDIA can create chips suited to different devices while
-                keeping power use and heat low.
-            </p>
-
-            <h2>Processors</h2>
-
-            <input class="company-filter-input" type="radio" name="arm-company" id="arm-all" checked>
+  <header><div class="bar"><a class="brand" href="index.html"><i aria-hidden="true">▦</i>ComputePedia</a><nav aria-label="Main menu"><a href="index.html">Overview</a><a href="architecture.html">Architectures</a><a href="about.html">About</a></nav></div></header>
+  <main><section class="intro"><a class="back" href="architecture.html">← Architecture library</a><h1>ARM</h1><p>From mobile systems to desktop silicon, explore implementations of the Arm instruction sets.</p></section>
+      <div class="facts"><section><small>INSTRUCTION SET</small><p>AArch64 uses fixed-width, 32-bit A64 instructions and exposes 31 general-purpose registers.</p></section><section><small>DESIGN DETAIL</small><p>A load/store design keeps memory access separate from most arithmetic. Core designs can differ even when they execute the same instructions.</p></section></div>
+      <section class="processors"><h2>Processors</h2><input class="company-filter-input" type="radio" name="arm-company" id="arm-all" checked>
             <input class="company-filter-input" type="radio" name="arm-company" id="arm-apple">
             <input class="company-filter-input" type="radio" name="arm-company" id="arm-qualcomm">
             <input class="company-filter-input" type="radio" name="arm-company" id="arm-mediatek">
@@ -245,11 +207,7 @@
                     <p>20 Cores / 20 Threads</p>
                 </div>
 
-            </div>
-
-        </div>
-
-    </div>
-
+            </div></section></main>
+  <footer><strong>ComputePedia</strong><a href="about.html">About the collection ↗</a></footer>
 </body>
 </html>

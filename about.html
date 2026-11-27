@@ -1,67 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <title>About - ComputePedia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About | ComputePedia</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="main">
-
-        <div class="navbar">
-
-            <div class="logo">
-                ComputePedia
-            </div>
-
-            <div class="menu">
-                <a href="index.html">HOME</a>
-                <a href="architecture.html">ARCHITECTURES</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-
-        </div>
-
-        <div class="about-content">
-
-            <h1>About ComputePedia</h1>
-
-            <p>
-                ComputePedia is a simple educational website created to
-                explore processors, processor architectures, and the
-                technologies behind modern computing.
-            </p>
-
-            <p>
-                The processors on this website are organized mainly by
-                architecture. The three main categories are x86 / x86-64, ARM, and RISC-V. 
-            </p>
-
-            <p>
-                Each architecture page contains processor cards showing
-                the processor name, manufacturer, process node, and
-                cores / threads. The processor images can also be opened
-                separately for a closer look.
-            </p>
-
-            <p>
-                ComputePedia is a front-end project built using simple
-                HTML and CSS without other frameworks.
-            </p>
-
-        </div>
-
-    </div>
-
+  <header><div class="bar"><a class="brand" href="index.html"><i aria-hidden="true">▦</i>ComputePedia</a><nav aria-label="Main menu"><a href="index.html">Overview</a><a href="architecture.html">Architectures</a><a href="about.html" aria-current="page">About</a></nav></div></header>
+  <main><section class="intro"><small>ABOUT</small><h1>ComputePedia</h1><p>A visual reference for CPU architectures. Explore 37 processors across three instruction-set families, from desktop chiplets to mobile systems on a chip.</p></section>
+<div class="facts"><section><h2>Reading a die shot</h2><p>A die shot shows the physical layout of a silicon chip. Look for repeated core clusters, regular banks of cache, and interfaces along the edges. Open a processor image for the full-resolution view.</p></section><section><h2>Image collection</h2><p>The processor imagery comes from the HiEQ Layout die-shot gallery. Process labels describe the manufacturing technology, and core counts describe the listed processor.</p><a class="back" href="assets/source/source-notes.md">Collection source notes ↗</a></section></div></main>
+  <footer><strong>ComputePedia</strong><a href="about.html">About the collection ↗</a></footer>
 </body>
-
 </html>

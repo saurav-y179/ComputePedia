@@ -1,51 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <title>ComputePedia</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Processor atlas | ComputePedia</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <div class="main">
-        <div class="navbar">
-            <div class="logo">
-                ComputePedia
-            </div>
-
-            <div class="menu">
-                <a href="index.html">HOME</a>
-                <a href="architecture.html">ARCHITECTURES</a>
-                <a href="about.html">ABOUT</a>
-            </div>
-
-        </div>
-
-        <div class="content">
-
-            <h1>
-                Explore the World of <br>
-                <span>Compute</span>
-            </h1>
-
-            <p>
-                Discover processors, architectures, and the companies
-                that have shaped modern computing.
-                
-            </p>
-            
-            <div class="buttons">
-                <a href="architecture.html">Explore Architectures</a>
-            </div>
-        </div>
-    
-    </div>
+  <header><div class="bar"><a class="brand" href="index.html"><i aria-hidden="true">▦</i>ComputePedia</a><nav aria-label="Main menu"><a href="index.html" aria-current="page">Overview</a><a href="architecture.html">Architectures</a><a href="about.html">About</a></nav></div></header>
+  <main><section class="hero">
+    <div class="hero-copy"><small><i class="signal"></i> PROCESSOR ATLAS</small><h1>Inside the<br><em>processor.</em></h1>
+    <p>Explore the instruction sets, core designs, and silicon behind modern CPUs through real processor die shots.</p>
+    <a class="action" href="architecture.html">Explore architectures <span>→</span></a></div>
+    <figure class="specimen"><div class="field"><div class="package"><img src="assets/images/amd-zen5-ccd.jpg" alt="Annotated micrograph of AMD’s eight-core Zen 5 compute die"></div></div>
+    <figcaption><span><i class="signal"></i> AMD ZEN 5</span><span>CCD &nbsp;/&nbsp; 4 NM</span></figcaption></figure>
+  </section>
+  <section class="collection"><div class="section-head"><div><small>ARCHITECTURE LIBRARY</small><h2>Explore by architecture</h2></div><a href="architecture.html">View all <span>→</span></a></div><div class="families"><a class="family x86" href="x86.html">
+          <div class="family-art"><img src="assets/thumbs/intel-lunar-lake.thumb.jpg" alt=""><span>18 processors</span></div>
+          <div class="family-body"><small>Intel · AMD</small><h3>x86 / x86-64 <b aria-hidden="true">↗</b></h3><p>Variable-length instructions and decades of compatibility across desktops and servers.</p></div>
+        </a><a class="family arm" href="arm.html">
+          <div class="family-art"><img src="assets/thumbs/apple-m4.thumb.jpg" alt=""><span>18 processors</span></div>
+          <div class="family-body"><small>Apple · Qualcomm · MediaTek</small><h3>ARM <b aria-hidden="true">↗</b></h3><p>From mobile systems to desktop silicon, explore implementations of the Arm instruction sets.</p></div>
+        </a><a class="family riscv" href="riscv.html">
+          <div class="family-art"><img src="assets/thumbs/riscv-spacemit-k1.thumb.jpg" alt=""><span>1 processor</span></div>
+          <div class="family-body"><small>SpacemiT</small><h3>RISC-V <b aria-hidden="true">↗</b></h3><p>An open, modular instruction set for embedded devices and general-purpose computing.</p></div>
+        </a></div></section></main>
+  <footer><strong>ComputePedia</strong><a href="about.html">About the collection ↗</a></footer>
 </body>
 </html>
