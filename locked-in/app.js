@@ -1,5 +1,5 @@
-import {DAY, BLOCK, START, END, dateKey, fresh, validate, calendar, settle, eligible, startBlock, toggleOff, summary, dayScore, potential, weight} from './engine.js';
-import {PrivateLog} from './github.js';
+import {DAY, BLOCK, START, END, dateKey, fresh, validate, calendar, settle, eligible, startBlock, toggleOff, summary, dayScore, potential, weight} from './engine.js?v=0b736f193e';
+import {PrivateLog} from './github.js?v=32e0b309ff';
 const $ = id => document.getElementById(id);
 const STATE = 'locked-in.2026-11-28.state', REPO = 'locked-in.2026-11-28.repository';
 const fmt = (n, digits = 2) => n.toLocaleString('en-IN', {maximumFractionDigits: digits});
