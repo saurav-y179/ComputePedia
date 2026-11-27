@@ -137,7 +137,15 @@ async function mutate(action=null, quiet=false) {
   });
 }
 function openDialog(id) {const el=$(id); if(!el.open)el.showModal();}
-function openSync(){ $('sync-help').textContent=milestoneError || pollError; if(pref())$('repo').value=pref();openDialog('sync-dialog');}
+function openSync(){
+  const owner=location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'saurav-y179';
+  const repo=pref() || owner + '/locked-in-log';
+  $('repo').value=repo;
+  $('private-link').href='https://github.com/' + repo;
+  $('setup-details').open=!remote;
+  $('sync-help').textContent=milestoneError || pollError;
+  openDialog('sync-dialog');
+}
 function onError(e){notify(e.message || 'Could not save that change.');}
 $('grid').onclick=e=>{const cell=e.target.closest('[data-day]');if(!cell)return; selected=Number(cell.dataset.day);paint(Date.now(),true);$('grid').querySelector('[data-day="'+selected+'"]').focus({preventScroll:true});};
 $('start').onclick=()=>{if(pref()&&!remote){openSync();return;}const captured=Date.now();void mutate(s=>startBlock(s,captured)).catch(onError);};
