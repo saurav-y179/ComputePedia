@@ -1,46 +1,15 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101310"><meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Locked In · Focus tracker</title><link rel="stylesheet" href="./style.css?v=96c602ceda">
-</head><body>
-<header><div class="bar"><a class="brand" href="#focus" aria-label="Locked In home"><i class="brandmark" aria-hidden="true"><b></b><b></b><b></b></i>Locked In</a><nav aria-label="Main navigation"><a href="#focus">Focus</a><a href="#record">Record</a></nav><button class="thin" id="open-sync"><span class="linkicon" aria-hidden="true">⇄</span> <span id="sync-label">Device sync</span></button></div></header>
-<main id="focus">
-<section class="intro"><div><div class="eyebrow"><span class="line"></span> 100 working days</div><h1>Focus dashboard</h1><p id="day-date"></p></div><div class="calendar-count"><strong id="days-left">105</strong><span>calendar days left</span></div></section>
-<div class="top-panels"><section class="panel timer-card" aria-labelledby="timer-label">
-<div class="panel-head"><h2 id="timer-label">Focus timer</h2><span class="status" id="timer-status">Ready</span></div>
-<div class="instrument"><div class="dial" id="dial"><div class="ticks"></div><div class="dial-face">
-<span class="eyebrow" id="block-label">Block 01 / 16</span><strong id="timer" role="timer" aria-label="Time remaining">25:00</strong><span class="dial-foot">MIN <i></i> SEC</span>
-</div></div></div>
-<div class="timer-controls"><button class="primary" id="start"><span class="play-icon" aria-hidden="true"></span><span id="start-text">Start focus block</span></button><button id="cancel" class="thin" hidden>Discard</button></div>
-<p class="timer-note" id="timer-note"></p></section>
-<section class="panel today-card"><div class="panel-head"><h2>Today’s blocks</h2><span class="meta">25 min each</span></div>
-<div class="tally"><strong id="tally">0</strong><span>/ 16</span></div><div class="tiles" id="tiles" aria-label="Daily block progress"></div>
-<div class="block-facts"><div><span>Focused today</span><strong id="focused">0m</strong></div><div><span>Partial credit begins</span><strong>12 blocks</strong></div><div><span>Day closes</span><strong>5:30 a.m. IST</strong></div></div>
-<div class="projected"><span id="projected-label">Full-day potential</span><strong id="projected">+31.62 pts</strong></div></section></div>
-<div class="record-heading" id="record"><h2>Challenge record</h2><button id="open-off" class="thin">Plan off-days <span id="off-count">0/5</span></button></div>
-<div class="record-panels"><section class="panel grid-card"><div class="panel-head"><h3>Working days</h3><span class="meta" id="grid-count">0 / 100 closed</span></div>
-<div id="grid" class="grid" role="group" aria-label="One square per scored working day"></div>
-<p class="day-detail" id="day-detail" aria-live="polite"></p>
-<div class="legend"><span><i class="miss">×</i>0–11</span><span><i class="partial-key"></i>12–15</span><span><i class="full">✓</i>16 blocks</span></div></section>
-<section class="panel score-card"><div class="panel-head"><h3>Challenge score</h3><button class="bare" id="open-levels">Levels</button></div>
-<div class="scoreline"><strong id="score">0</strong><span>/ 10,000 pts</span></div>
-<div class="graph"><canvas id="curve" role="img" aria-label="Cumulative points and perfect-run potential over 100 working days"></canvas></div>
-<div class="graph-key"><span><i></i>Earned</span><span><i></i>Perfect run</span></div>
-<div class="stat-pair"><div><span>Current streak</span><strong id="streak">0 days</strong></div><div><span>Highest level</span><strong id="level">0 / 10</strong></div></div>
-<div class="level-note" id="next-level"></div></section></div>
-</main>
-<footer><span>Locked In</span><span>Daily reset · 5:30 a.m. IST / 00:00 UTC</span></footer>
-<div class="notice" id="notice" hidden role="status"></div>
-<dialog id="off-dialog"><div class="dialog-head"><h2>Plan off-days</h2><button class="close" aria-label="Close">×</button></div><p>Reserve up to five dates before they open at 5:30 a.m. IST. An off-day holds your streak and working-day number.</p><form id="off-form"><label for="off-date">Challenge date</label><input type="date" id="off-date" required><button class="primary">Reserve off-day</button></form><ul class="entries" id="off-list"></ul><p class="hint" id="off-help" role="status"></p></dialog>
-<dialog id="levels-dialog"><div class="dialog-head"><h2>Score levels</h2><button class="close" aria-label="Close">×</button></div><p>Each unlocked level stays with you. Your signed score updates when a day closes or you complete block 16.</p><ol class="entries" id="level-list"></ol></dialog>
-<dialog id="discard-dialog"><div class="dialog-head"><h2>Discard this block?</h2><button class="close" aria-label="Close">×</button></div><p>Completed blocks stay in your record. Discarding the running block gives no credit for its elapsed time.</p><div class="actions"><button class="thin close">Keep focusing</button><button id="discard-yes" class="danger">Discard block</button></div></dialog>
-<dialog id="sync-dialog"><div class="dialog-head"><h2>Device sync</h2><button class="close" aria-label="Close">×</button></div>
-<p id="sync-info">Your timer and history are saved on this device. Connect the same private GitHub repository on your phone and laptop to share them.</p>
-<details id="setup-details"><summary>Set up private GitHub sync</summary><ol><li>Your <a id="private-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">private log</a> is ready. Use the same repository on both devices.</li><li><a href="https://github.com/settings/personal-access-tokens/new?name=Locked+In+private+log&contents=write&expires_in=110" target="_blank" rel="noopener noreferrer">Create a fine-grained token</a>. Under <strong>Only select repositories</strong>, select <strong>locked-in-log</strong>. Set <strong>Contents</strong> to <strong>Read and write</strong>.</li><li>Enter the repository and token below on each device. The token is sent only to GitHub and stays in memory until this page closes or reloads.</li></ol></details>
-<form id="sync-form"><label for="repo">Private repository</label><input id="repo" placeholder="owner/locked-in-log" required autocapitalize="none" autocomplete="username" spellcheck="false"><label for="token">Fine-grained GitHub token</label><input id="token" type="password" placeholder="github_pat_…" required autocomplete="current-password"><label class="switch-choice" id="remote-choice" hidden><input id="use-remote" type="checkbox">Use existing private log in place of this device’s record</label><button class="primary" id="connect">Connect private log</button></form>
-<div class="actions"><button class="thin" id="backup">Export device backup</button><button class="thin" id="disconnect" hidden>Disconnect</button></div>
-<p class="hint" id="sync-help" role="status"></p></dialog>
-<script type="module" src="./app.js?v=0b046df481"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Locked In has moved</title>
+  <link rel="canonical" href="https://saurav-y179.github.io/locked-in/">
+  <meta name="referrer" content="no-referrer">
+  <script src="./app.js?v=standalone-redirect"></script>
+  <meta http-equiv="refresh" content="0; url=https://saurav-y179.github.io/locked-in/">
+</head>
+<body>
+  <p>Locked In has moved. <a href="https://saurav-y179.github.io/locked-in/">Open your focus tracker</a>.</p>
+</body>
+</html>
